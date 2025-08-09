@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title>EduChat : Learning-Focused Group Chat</title>
+    <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+<noscript><h2>Sorry! Your browser doesn't support Javascript</h2></noscript>
+<div id="username-page">
+    <div class="username-page-container">
+        <h1 class="title">Enter username</h1>
+        <form id="usernameForm" name="usernameForm">
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Username" autocomplete="off" class="form-control" required/>
+            </div>
+            <div class="form-group"><button type="submit" class="accent username-submit">Start Chatting</button></div>
+        </form>
+    </div>
+</div>
+<div id="chat-page" class="hidden">
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>EduChat</h2>
+            <div class="controls-toolbar">
+                <button id="doubtModeBtn" class="control-btn doubt-mode-off">Doubt Mode: Off</button>
+                <button id="viewFilterBtn" class="control-btn view-all">All Messages</button>
+                <span id="topicFilterDisplay" class="filter-display" style="display: none;">Filtered by: <strong id="topicFilterValue"></strong></span>
+                <button id="clearFilterBtn" class="control-btn clear-filter" style="display: none;">Clear Filter</button>
+            </div>
+        </div>
+        <div class="connecting">Connecting...</div>
+        <ul id="messageArea"></ul>
+        <form id="messageForm" name="messageForm" autocomplete="off">
+            <div id="regularInputArea" class="input-area">
+                <div class="input-group clearfix">
+                    <input type="text" id="messageRegular" placeholder="Type a message..." class="form-control"/>
+                    <button type="submit" class="primary send-btn">Send</button>
+                </div>
+            </div>
+            <div id="doubtInputArea" class="input-area" style="display: none;">
+                <input type="text" id="doubtTopicInput" placeholder="Topic (optional)" class="topic-input"/>
+                <div class="input-group clearfix">
+                    <input type="text" id="messageDoubt" placeholder="Ask your question..." class="form-control doubt-question-input"/>
+                    <button type="submit" class="primary send-btn">Ask Doubt</button>
+                </div>
+            </div>
+            <input type="hidden" id="replyToDoubtId">
+            <div id="replyingIndicator" class="replying-indicator" style="display: none;">
+                Replying to a doubt... <button type="button" id="cancelReplyBtn" class="cancel-reply-btn">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.1.4/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>

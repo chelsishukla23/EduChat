@@ -1,0 +1,103 @@
+/* --- Basic & Reset Styles --- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1rem; line-height: 1.5; color: #333; background-color: #f4f4f4; }
+ul { list-style: none; padding: 0; margin: 0; }
+button { cursor: pointer; font-family: inherit; }
+input { outline: none; font-family: inherit; }
+.hidden { display: none !important; }
+.clearfix:after { display: block; content: ""; clear: both; }
+
+/* --- Form Styles --- */
+.form-control { width: 100%; min-height: 38px; font-size: 15px; border: 1px solid #c8c8c8; border-radius: 3px; padding: 0 10px; }
+.form-group { margin-bottom: 15px; }
+button { font-size: 14px; padding: 0.6rem 1rem; border-radius: 4px; border: 1px solid transparent; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; min-height: 38px; }
+button.primary { background-color: #6db33f; color: #fff; border-color: #6db33f; }
+button.accent { background-color: #6db33f; color: #fff; border-color: #6db33f; }
+button:hover { opacity: 0.9; }
+
+/* --- Username Page --- */
+#username-page { text-align: center; }
+.username-page-container { background: #fff; box-shadow: 0 1px 11px rgba(0, 0, 0, 0.27); border-radius: 5px; width: 100%; max-width: 500px; display: inline-block; margin-top: 42px; padding: 35px 55px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.username-page-container .title { font-size: 1.5em; color: #555; margin-bottom: 25px; }
+.username-page-container .username-submit { margin-top: 10px; }
+
+/* --- Chat Page Layout --- */
+#chat-page { position: relative; height: 100%; }
+.chat-container { max-width: 850px; margin: 20px auto; background-color: #fff; box-shadow: 0 1px 11px rgba(0, 0, 0, 0.2); height: calc(100% - 40px); max-height: 750px; display: flex; flex-direction: column; border-radius: 5px; overflow: hidden; }
+
+/* --- Chat Header & Controls --- */
+.chat-header { padding: 10px 15px; border-bottom: 1px solid #ececec; background-color: #f8f9fa; flex-shrink: 0; }
+.chat-header h2 { margin: 0 0 10px 0; font-weight: 500; font-size: 1.3em; color: #333; text-align: center; }
+.controls-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; border-top: 1px solid #eee; padding-top: 10px; }
+.control-btn { padding: 5px 12px; font-size: 0.85em; border-radius: 4px; border: 1px solid #ccc; background-color: #e9ecef; color: #495057; min-height: 32px; line-height: 1.5; transition: background-color 0.2s, color 0.2s, border-color 0.2s; white-space: nowrap; }
+.control-btn:hover { border-color: #adb5bd; background-color: #ced4da; }
+.control-btn.doubt-mode-on { background-color: #ffc107; border-color: #ffc107; color: #212529; font-weight: bold; }
+.control-btn.doubt-mode-off { background-color: #e9ecef; border-color: #ccc; color: #495057; }
+.control-btn.view-doubts { background-color: #6c757d; border-color: #6c757d; color: white; }
+.control-btn.view-all { background-color: #e9ecef; border-color: #ccc; color: #495057; }
+.control-btn.clear-filter { background-color: #007bff; border-color: #007bff; color: white; margin-left: auto; }
+.filter-display { font-size: 0.85em; color: #555; margin-left: 10px; }
+.filter-display strong { color: #000; }
+
+/* --- Connecting Message --- */
+.connecting { padding: 10px 0; text-align: center; color: #777; font-style: italic; background: #fff; border-bottom: 1px solid #eee; flex-shrink: 0; }
+
+/* --- Message Area --- */
+#messageArea { flex-grow: 1; overflow-y: scroll; padding: 15px; background-color: #fff; }
+#messageArea li { margin-bottom: 12px; line-height: 1.4; position: relative; transition: background-color 0.3s ease; /* Added for potential visual debug */ }
+
+/* Event Messages */
+#messageArea .event-message { text-align: center; color: #888; font-size: 0.85em; font-style: italic; background-color: #f0f0f0; padding: 3px 8px; border-radius: 10px; display: table; margin: 5px auto; }
+
+/* Base Chat Message Structure */
+#messageArea .chat-message { display: flex; align-items: flex-start; }
+#messageArea .chat-message .avatar { width: 38px; height: 38px; border-radius: 50%; background-color: #ccc; color: white; text-align: center; line-height: 38px; font-size: 16px; font-weight: bold; text-transform: uppercase; flex-shrink: 0; margin-right: 10px; font-style: normal; }
+.message-content { flex-grow: 1; }
+.message-bubble { padding: 8px 12px; border-radius: 8px; max-width: 80%; border: 1px solid #eee; background-color: #f9f9f9; display: inline-block; }
+.message-bubble .sender-info { font-weight: bold; font-size: 0.9em; margin-bottom: 4px; color: #333; display: block; }
+.message-bubble p.message-text { margin: 0; font-size: 0.95em; word-wrap: break-word; color: #212529; }
+
+/* Regular Chat Bubble Style */
+.chat-message .message-bubble.regular-chat { background-color: #e9ecef; border-color: #dee2e6; }
+.chat-message .message-bubble.regular-chat .sender-info { color: #007bff; }
+
+/* ⭐ Doubt Message Style ⭐ (Applied to LI using .doubt-message class) */
+.chat-message.doubt-message {
+     border-left: 4px solid #ffc107 !important; /* Make important to override others */
+     padding-left: 5px !important;
+     margin-left: -9px !important; /* Adjust alignment */
+     background-color: rgba(255, 248, 225, 0.4) !important; /* Subtle yellow BG */
+}
+.chat-message.doubt-message .message-bubble { background-color: #fff8e1; border-color: #ffecb3; }
+.chat-message.doubt-message .sender-info { color: #856404; }
+.doubt-topic-display { display: inline-block; font-size: 0.8em; font-weight: bold; color: #664d03; margin-bottom: 6px; padding: 2px 6px; border-bottom: 1px dashed #ffeeba; cursor: pointer; background-color: #ffecb3; border-radius: 4px; }
+.doubt-topic-display:hover { text-decoration: underline; background-color: #ffe082; }
+.answer-doubt-button { display: block; margin-top: 8px; padding: 4px 10px; font-size: 0.8em; background-color: #cce5ff; border: 1px solid #b8daff; border-radius: 4px; color: #004085; cursor: pointer; }
+.answer-doubt-button:hover { background-color: #b8daff; }
+
+/* Reply Message Style */
+.chat-message.reply-message { margin-left: 40px !important; } /* Indent reply LI */
+.chat-message.reply-message .message-bubble { background-color: #f0f0f0; border-color: #ddd; }
+.chat-message.reply-message .sender-info { color: #495057; }
+
+/* --- Message Input Area --- */
+#messageForm { padding: 10px 15px; border-top: 1px solid #ececec; background-color: #f8f9fa; flex-shrink: 0; }
+.input-area { margin-bottom: 5px; }
+.input-area:last-child { margin-bottom: 0; }
+#doubtInputArea { display: flex; gap: 10px; align-items: center; }
+.topic-input { padding: 5px 8px; border: 1px solid #ccc; border-radius: 3px; font-size: 0.9em; height: 40px; flex-basis: 180px; flex-shrink: 0; }
+#messageForm .input-group { display: flex; flex: 1; }
+#messageForm .input-group input { flex-grow: 1; border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: none; height: 40px; }
+#messageForm .input-group input:focus { border-color: #6db33f; box-shadow: none; }
+#messageForm .input-group button { border-top-left-radius: 0; border-bottom-left-radius: 0; height: 40px; width: auto; padding: 0 15px; }
+.replying-indicator { font-size: 0.85em; color: #555; padding: 3px 5px; background-color: #e9ecef; display: inline-block; border-radius: 3px; margin-top: 5px; }
+.cancel-reply-btn { background: none; border: none; color: #dc3545; font-size: 0.9em; margin-left: 5px; padding: 0; cursor: pointer; vertical-align: middle; min-height: auto; }
+.cancel-reply-btn:hover { text-decoration: underline; }
+
+/* ⭐ Filtering Class ⭐ */
+.hidden-by-filter { display: none !important; } /* Use important to ensure override */
+
+/* --- Media Queries --- */
+@media screen and (max-width: 730px) { .chat-container { margin: 10px; height: calc(100% - 20px); max-height: none; } .controls-toolbar { flex-direction: column; align-items: stretch; gap: 8px; } .control-btn.clear-filter { margin-left: 0; } #doubtInputArea { flex-direction: column; align-items: stretch; gap: 5px; } .topic-input { flex-basis: auto; } }
+@media screen and (max-width: 480px) { .message-bubble { max-width: 90%; } .chat-message.reply-message { margin-left: 25px; } #messageForm .input-group button { padding: 0 10px; } .topic-input { flex-basis: 120px; } }
